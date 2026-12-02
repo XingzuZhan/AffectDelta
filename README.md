@@ -164,11 +164,10 @@ The source code in this repository is released under the [MIT License](LICENSE).
 If you use AffectDelta, its checkpoints, or AffectPair-249K in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{zhan2027affectdelta,
-  title     = {AffectDelta: Beyond Emotion Labels for Image Editing},
-  author    = {Zhan, Xingzu and Gu, Lin and Fang, Ruogu},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027},
-  url       = {https://arxiv.org/abs/2609.02616}
+@article{zhan2026affectdelta,
+  title={Affectdelta: Beyond emotion labels for image editing},
+  author={Zhan, Xingzu and Gu, Lin and Fang, Ruogu},
+  journal={arXiv preprint arXiv:2609.02616},
+  year={2026}
 }
 ```
