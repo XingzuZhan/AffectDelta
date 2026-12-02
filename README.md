@@ -11,12 +11,6 @@ Official PyTorch implementation of **AffectDelta**. Our paper formulates emotion
 
 *Figure 1 from [our paper](https://arxiv.org/pdf/2609.02616v1#page=1): motivation, conceptual comparison, and continuous emotion-strength control. Figure by Xingzu Zhan, Lin Gu, and Ruogu Fang, reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-## Source Release
-
-This repository publishes the corrected **December 2, 2026** source package. The original archive retains its build name, `AffectDelta_release_20261201.zip`. The Python code, dependencies, examples, and license files match that archive; this repository adds GitHub usage instructions and the downloadable archive.
-
-- [Download the original corrected ZIP](releases/AffectDelta_release_20261201.zip?raw=true)
-
 ## Repository Structure
 
 - `affectdelta/` — Core modules: `InstructPix2Pix` (`diffusers` VAE/UNet/DDIM wrapper), 24-D `EmoConditionEncoder`, ResNet-18 emotion distribution predictor (EDP) loader, and deterministic seeding utilities.
