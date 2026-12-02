@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.cache/
+assets/
+data/
+outputs/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.sqlite3*
+*.tar
+*.tar.gz
+*.zip
+*.log
+.DS_Store
+
+# Preserve the published source release.
+!releases/AffectDelta_release_20261201.zip

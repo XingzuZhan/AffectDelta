@@ -1,0 +1,24 @@
+{
+  "python": "3.13.13",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "torch": "2.12.0+cu130",
+  "torch_cuda": "13.0",
+  "cudnn": 92000,
+  "direct_packages": [
+    "torch",
+    "torchvision",
+    "diffusers",
+    "transformers",
+    "accelerate",
+    "numpy",
+    "Pillow",
+    "scikit-image",
+    "huggingface-hub",
+    "safetensors",
+    "lpips"
+  ],
+  "resolved_packages": 69,
+  "dependency_conflicts": [],
+  "scope": "Installed runtime dependency closure; unrelated environment packages excluded."
+}
