@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f9fafc">
+  <meta name="theme-color" content="#0b0a08">
   <title>AffectDelta — Beyond Emotion Labels for Image Editing | AAAI 2027</title>
   <meta name="description" content="AffectDelta models image editing as a transition between emotion distributions. Explore the paper, published examples, open-source code, and AffectPair-249K.">
   <link rel="canonical" href="https://xingzuzhan.github.io/AffectDelta/">
@@ -14,36 +14,53 @@
   <meta property="og:image" content="https://xingzuzhan.github.io/AffectDelta/figures/affectdelta-overview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=2">
   <script src="project.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Δ</span>AffectDelta</a>
-      <div class="nav-sections"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#resources">Resources</a></div>
-      <a class="lab-link" href="https://lab-smile.github.io/publications.html">SMILE Lab works</a>
+      <a class="lab-wordmark" href="https://lab-smile.github.io/" aria-label="SMILE Lab — Vanderbilt University">
+        <span class="lab-name"><span>SMILE</span> Lab</span>
+        <span class="lab-university">Vanderbilt University</span>
+      </a>
+      <div class="nav-sections"><a href="#overview">Abstract</a><a href="#method">Method</a><a href="#results">Results</a></div>
+      <a class="lab-link" href="https://lab-smile.github.io/publications.html" aria-label="SMILE Lab works">More Works</a>
     </nav>
   </header>
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="paper-title">
-      <p class="venue">AAAI 2027 <span>Computer vision · Affective computing</span></p>
-      <h1 id="paper-title">Affect<span>Delta</span></h1>
-      <p class="paper-subtitle">Beyond Emotion Labels<br class="mobile-break"> for Image Editing</p>
-      <p class="hero-description">A scene can evoke more than one emotion.<br>Shape the full distribution, and guide how the image feels.</p>
+      <h1 id="paper-title"><span class="paper-name">AffectDelta:</span> Beyond Emotion Labels<br class="desktop-break"> for Image Editing</h1>
+      <p class="venue">AAAI 2027</p>
       <p class="authors"><a href="https://github.com/XingzuZhan">Xingzu Zhan</a><span>·</span><span>Lin Gu</span><span>·</span><a href="https://lab-smile.github.io/">Ruogu Fang</a></p>
       <p class="affiliations">Vanderbilt University <span>·</span> Tohoku University</p>
       <div class="actions">
-        <a class="button primary" href="https://arxiv.org/abs/2609.02616">Read the paper</a>
+        <a class="button primary" href="https://arxiv.org/abs/2609.02616">Paper</a>
         <a class="button" href="https://github.com/XingzuZhan/AffectDelta">Code</a>
         <a class="button" href="https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k">Dataset &amp; checkpoints</a>
-        <a class="text-link" href="#citation">Cite this work</a>
+        <a class="button" href="#citation">BibTeX</a>
       </div>
     </section>
 
-    <section class="showcase wrap" aria-labelledby="showcase-title">
-      <div class="showcase-heading"><div><p class="eyebrow">Explore the paper's examples</p><h2 id="showcase-title">One scene. Different feelings.</h2></div><p class="showcase-hint">Choose a direction,<br>then explore its strength.</p></div>
+    <section class="teaser wrap" aria-label="Paper overview">
+      <figure class="paper-figure overview-figure"><a href="figures/affectdelta-overview.jpg" target="_blank" rel="noopener" aria-label="Open the full-resolution conceptual overview"><img src="figures/affectdelta-overview.jpg" width="1520" height="684" alt="Conceptual comparison of emotion editing methods, with AffectDelta representing the source and target as full emotion distributions."></a><figcaption><strong>AffectDelta</strong> guides image editing through the direction and magnitude of change between emotion distributions.</figcaption></figure>
+    </section>
+
+    <section class="section abstract-section wrap" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Abstract</h2>
+      <div class="overview-copy"><p>Emotion-driven image editing aims to evoke a target emotion while preserving the composition and semantic structure of the original scene. Existing scene-level editors typically specify a single target category, which reduces a mixture of emotions to one dominant label. Text instructions also leave unspecified how coexisting emotions should increase, decrease, or remain stable.</p><p>We introduce <strong>AffectDelta</strong>, a source-aware editor that treats editing as a transition between eight-dimensional emotion distributions. A frozen Emotion Distribution Predictor estimates the source state, and the signed source-to-target difference encodes the direction and magnitude of the requested transition. A transition encoder and source-aware diffusion backbone translate this signal into context-dependent visual changes. Paired images provide supervision without editing-text alignment, using our AffectPair-249K dataset.</p></div>
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-title"><div class="wrap section">
+      <div class="section-heading"><h2 id="method-title">Method</h2><p class="section-description">Paired images teach the editor how a requested emotional transition can be realized in a particular scene.</p></div>
+      <div class="equation" aria-label="Delta p equals target probability distribution minus source probability distribution"><span>Δp</span><span>=</span><span>p<sub>target</sub></span><span>−</span><span>p<sub>source</sub></span></div>
+      <div class="method-steps"><div><span class="step-symbol" aria-hidden="true">p</span><h3>Understand the source</h3><p>A frozen Emotion Distribution Predictor estimates the image's full affective state.</p></div><div><span class="step-symbol" aria-hidden="true">Δ</span><h3>Encode the transition</h3><p>The signed source-to-target difference becomes conditioning tokens for the editor.</p></div><div><span class="step-symbol" aria-hidden="true">I</span><h3>Generate the edit</h3><p>The diffusion model combines these tokens with the source image to produce the result.</p></div></div>
+      <figure class="paper-figure architecture"><a href="figures/architecture.webp" target="_blank" rel="noopener" aria-label="Open the full-resolution AffectDelta architecture"><img src="figures/architecture.webp" width="4000" height="2022" loading="lazy" alt="AffectDelta architecture: frozen emotion predictor, signed distribution difference, transition encoder, and source-conditioned diffusion model."></a><figcaption>AffectDelta learns from image pairs and emotion distributions, without editing-text supervision during adaptation.</figcaption></figure>
+    </div></section>
+
+    <section class="showcase wrap" id="results" aria-labelledby="showcase-title">
+      <div class="showcase-heading"><div><h2 id="showcase-title">Controllable Emotion Editing</h2></div><p class="showcase-hint">Choose a direction,<br>then explore its strength.</p></div>
       <div class="emotion-options" role="group" aria-label="Target emotion">
         <button type="button" data-emotion="contentment" aria-pressed="false">Contentment</button>
         <button type="button" data-emotion="awe" aria-pressed="false">Awe</button>
@@ -64,23 +81,11 @@
       <noscript><p class="figure-note">Enable JavaScript to explore all target directions and strengths.</p></noscript>
     </section>
 
-    <section class="section wrap" id="overview" aria-labelledby="overview-title">
-      <div class="section-heading"><p class="eyebrow">The idea</p><h2 id="overview-title">Emotion is a mixture,<br>not a single label.</h2></div>
-      <div class="overview-copy"><p>An image may evoke awe and excitement together, or contain both fear and sadness. A single target label leaves these mixtures unspecified.</p><p>AffectDelta represents the source and target as distributions over eight emotions. Their signed difference describes which emotions should increase or decrease, and by how much. A source-aware diffusion editor translates this change into visual edits while preserving scene content.</p><div class="equation" aria-label="Delta p equals target probability distribution minus source probability distribution"><span>Δp</span><span>=</span><span>p<sub>target</sub></span><span>−</span><span>p<sub>source</sub></span></div><p class="small-copy">Amusement · Anger · Awe · Contentment · Disgust · Excitement · Fear · Sadness</p></div>
-      <figure class="paper-figure overview-figure"><a href="figures/affectdelta-overview.jpg" target="_blank" rel="noopener" aria-label="Open the full-resolution conceptual overview"><img src="figures/affectdelta-overview.jpg" width="1520" height="684" loading="lazy" alt="Conceptual comparison of emotion editing methods, with AffectDelta representing the source and target as full emotion distributions."></a><figcaption>Distribution-based editing retains both dominant and secondary emotions. Open the image to inspect the full overview.</figcaption></figure>
-    </section>
-
-    <section class="method-section" id="method" aria-labelledby="method-title"><div class="wrap section">
-      <div class="section-heading"><p class="eyebrow">How it works</p><h2 id="method-title">From affective change<br>to a visual edit.</h2><p class="section-description">Paired images teach the editor how a requested emotional transition can be realized in a particular scene.</p></div>
-      <div class="method-steps"><div><span class="step-symbol" aria-hidden="true">p</span><h3>Understand the source</h3><p>A frozen Emotion Distribution Predictor estimates the image's full affective state.</p></div><div><span class="step-symbol" aria-hidden="true">Δ</span><h3>Encode the transition</h3><p>The signed source-to-target difference becomes conditioning tokens for the editor.</p></div><div><span class="step-symbol" aria-hidden="true">I</span><h3>Generate the edit</h3><p>The diffusion model combines these tokens with the source image to produce the result.</p></div></div>
-      <figure class="paper-figure architecture"><a href="figures/architecture.webp" target="_blank" rel="noopener" aria-label="Open the full-resolution AffectDelta architecture"><img src="figures/architecture.webp" width="4000" height="2022" loading="lazy" alt="AffectDelta architecture: frozen emotion predictor, signed distribution difference, transition encoder, and source-conditioned diffusion model."></a><figcaption>AffectDelta learns from image pairs and emotion distributions, without editing-text supervision during adaptation.</figcaption></figure>
-    </div></section>
-
-    <section class="section wrap resources-section" id="resources" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">Open research</p><h2 id="resources-title">Explore. Reproduce. Build.</h2><p class="section-description">Everything you need to get started with AffectDelta.</p></div>
+    <section class="section wrap resources-section" id="resources" aria-labelledby="resources-title"><div class="section-heading"><h2 id="resources-title">Code, Data &amp; Models</h2></div>
       <div class="resource-grid"><article class="resource"><span class="resource-type">Implementation</span><h3>AffectDelta</h3><p>PyTorch code with environment setup, training, inference, and post-inference evaluation.</p><a class="button primary" href="https://github.com/XingzuZhan/AffectDelta">View on GitHub</a><a class="resource-secondary" href="https://github.com/XingzuZhan/AffectDelta#installation">Installation &amp; usage</a></article><article class="resource"><span class="resource-type">Dataset &amp; model weights</span><h3>AffectPair-249K</h3><p>Paired images and emotion distributions, with the UNet, emotion encoder, and EDP checkpoints.</p><a class="button primary" href="https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k">View on Hugging Face</a><a class="resource-secondary" href="https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k/tree/main/checkpoints">Download checkpoints</a></article></div>
     </section>
 
-    <section class="section wrap citation-section" id="citation" aria-labelledby="citation-title"><div class="citation-heading"><div><p class="eyebrow">Reference</p><h2 id="citation-title">Cite AffectDelta</h2></div><button class="button copy-button" type="button" id="copy-citation">Copy BibTeX</button></div><pre><code id="bibtex">@inproceedings{zhan2027affectdelta,
+    <section class="section wrap citation-section" id="citation" aria-labelledby="citation-title"><div class="citation-heading"><div><h2 id="citation-title">BibTeX</h2></div><button class="button copy-button" type="button" id="copy-citation">Copy BibTeX</button></div><pre><code id="bibtex">@inproceedings{zhan2027affectdelta,
   title     = {AffectDelta: Beyond Emotion Labels for Image Editing},
   author    = {Zhan, Xingzu and Gu, Lin and Fang, Ruogu},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
