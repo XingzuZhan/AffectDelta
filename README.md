@@ -1,10 +1,15 @@
-# AffectDelta
+# [AAAI 2027] AffectDelta: Beyond Emotion Labels for Image Editing
 
-[Code](https://github.com/XingzuZhan/AffectDelta) · [Dataset & weights](https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k) · [Source ZIP](releases/AffectDelta_release_20261201.zip?raw=true) · [MIT license](LICENSE)
+**Xingzu Zhan, Lin Gu, Ruogu Fang**  
+**AAAI 2027** · [arXiv:2609.02616](https://arxiv.org/abs/2609.02616)
 
-Official PyTorch implementation of **AffectDelta** for emotion-conditioned image editing with continuous emotion probability distributions.
+[Paper](https://arxiv.org/abs/2609.02616) · [Code](https://github.com/XingzuZhan/AffectDelta) · [Dataset & checkpoints](https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k) · [Source ZIP](releases/AffectDelta_release_20261201.zip?raw=true) · [MIT license](LICENSE)
 
-AffectDelta conditions an 8-channel latent diffusion UNet on the 24-D emotion representation `c = [p_source, p_target, p_target - p_source]` projected into cross-attention tokens, trained jointly with epsilon noise-prediction MSE and a differentiable `x_0` Jensen-Shannon divergence (JSD) emotion alignment loss. Inference uses single-pass (no classifier-free guidance) DDIM sampling initialized from per-sample seeded Gaussian noise.
+Official PyTorch implementation of **AffectDelta**. Our paper formulates emotion-driven image editing as a transition between full distributions over eight emotions. A frozen Emotion Distribution Predictor estimates the source state, and the requested change guides a diffusion editor to modify emotion-relevant visual cues while preserving scene content. AffectPair-249K provides paired images and emotion distributions for training.
+
+![AffectDelta overview: distribution-based emotion editing and continuous emotion-strength control](docs/figures/affectdelta-overview.jpg)
+
+*Figure 1 from [our paper](https://arxiv.org/pdf/2609.02616v1#page=1): motivation, conceptual comparison, and continuous emotion-strength control. Figure by Xingzu Zhan, Lin Gu, and Ruogu Fang, reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ## Source Release
 
@@ -172,12 +177,20 @@ Checkpoints are written to `outputs/training/affectdelta/checkpoints/`. Re-runni
 
 Inference uses the separately exported `*_unet.pt` and `*_emoenc.pt` files. Select the matching pair explicitly if a checkpoint directory contains several training snapshots. The published step-100000 pair and EDP are sufficient for inference; the download does not include the optimizer-bearing `latest.pt` needed to resume the original training run.
 
-## Validation Scope
-
-The corrected package passed ZIP/source consistency checks, five CLI help checks, eight existing CPU checks, and six focused data, checkpoint, and training-state checks. Those checks cover the published training TAR layout, conversion of test annotations for inference/evaluation, resume compatibility, inference checkpoint export, non-finite gradient handling, and stopping an already-completed training run.
-
-These are release checks, not a full CUDA/DDP training rerun or a full test-set benchmark. Exact outputs can depend on the package versions, device, precision, and batch composition. The lockfile and pinned model/data revisions record the release configuration.
-
 ## License
 
 The source code in this repository is released under the [MIT License](LICENSE). Pretrained base models and third-party assets remain subject to their respective licenses as documented in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+
+## Citation
+
+If you use AffectDelta, its checkpoints, or AffectPair-249K in your research, please cite our paper:
+
+```bibtex
+@inproceedings{zhan2027affectdelta,
+  title     = {AffectDelta: Beyond Emotion Labels for Image Editing},
+  author    = {Zhan, Xingzu and Gu, Lin and Fang, Ruogu},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.02616}
+}
+```
