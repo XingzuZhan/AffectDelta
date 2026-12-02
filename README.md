@@ -3,27 +3,17 @@
 **Xingzu Zhan, Lin Gu, Ruogu Fang**  
 **AAAI 2027** · [arXiv:2609.02616](https://arxiv.org/abs/2609.02616)
 
-[Paper](https://arxiv.org/abs/2609.02616) · [Code](https://github.com/XingzuZhan/AffectDelta) · [Dataset & checkpoints](https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k) · [Source ZIP](releases/AffectDelta_release_20261201.zip?raw=true) · [MIT license](LICENSE)
+[Paper](https://arxiv.org/abs/2609.02616) · [Dataset & checkpoints](https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k) · [MIT license](LICENSE)
 
 Official PyTorch implementation of **AffectDelta**. Our paper formulates emotion-driven image editing as a transition between full distributions over eight emotions. A frozen Emotion Distribution Predictor estimates the source state, and the requested change guides a diffusion editor to modify emotion-relevant visual cues while preserving scene content. AffectPair-249K provides paired images and emotion distributions for training.
 
 ![AffectDelta overview: distribution-based emotion editing and continuous emotion-strength control](docs/figures/affectdelta-overview.jpg)
 
-*Figure 1 from [our paper](https://arxiv.org/pdf/2609.02616v1#page=1): motivation, conceptual comparison, and continuous emotion-strength control. Figure by Xingzu Zhan, Lin Gu, and Ruogu Fang, reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
-
-## Repository Structure
-
-- `affectdelta/` — Core modules: `InstructPix2Pix` (`diffusers` VAE/UNet/DDIM wrapper), 24-D `EmoConditionEncoder`, ResNet-18 emotion distribution predictor (EDP) loader, and deterministic seeding utilities.
-- `train.py` — Single-GPU and multi-GPU (`torchrun` DDP) training on paired WebDataset-style tar shards.
-- `infer.py` — Resumable single-pass DDIM inference with continuous target emotion distributions.
-- `eval.py` — Resumable evaluation supporting both the ResNet-18 EDP and zero-shot CLIP-8 backends, plus CLIP-I, LPIPS-Alex, SSIM, and PSNR.
-- `scripts/download_assets.py` — Downloads public base models (`timbrooks/instruct-pix2pix`, `CompVis/stable-diffusion-v1-4` scheduler, `openai/clip-vit-large-patch14`, and Torchvision AlexNet) into local caches.
-- `scripts/prepare_test_data.py` — Extracts the complete published test split and creates the CSV used by inference and evaluation.
-- `examples/` — Minimal synthetic CSV and 224x224 RGB images illustrating the input schema.
+*Figure 1 from [our paper](https://arxiv.org/pdf/2609.02616v1#page=1), by Xingzu Zhan, Lin Gu, and Ruogu Fang ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
 
 ## Installation
 
-Use Linux and an NVIDIA CUDA GPU for training and inference. Start by cloning this repository, or extract the source ZIP and enter its top-level directory:
+Use Linux and an NVIDIA CUDA GPU for training and inference. Clone the repository:
 
 ```bash
 git clone https://github.com/XingzuZhan/AffectDelta.git
@@ -43,7 +33,7 @@ python -m pip install -r requirements.txt
 python scripts/download_assets.py --torch-home assets/torch
 ```
 
-**Option B: Exact verified lockfile (Linux x86_64, Python 3.13, CUDA 13.0)**
+**Option B: Pinned environment (Linux x86_64, Python 3.13, CUDA 13.0)**
 
 ```bash
 python3.13 -m venv .venv
@@ -52,7 +42,7 @@ python -m pip install -r requirements-lock.txt
 python scripts/download_assets.py --torch-home assets/torch
 ```
 
-Exact package and runtime metadata for the verified environment are recorded in `environment.json`. After running `scripts/download_assets.py`, `train.py`, `infer.py`, and `eval.py` operate offline from local caches by default (pass `--allow-model-download` to permit online fetching).
+See `environment.json` for runtime details. The scripts use local model caches by default; pass `--allow-model-download` to allow downloads at runtime.
 
 ## Pretrained Weights & Dataset
 
@@ -74,13 +64,9 @@ checkpoints/
   emo_predictor_finetuned_emoeditor_order_lmdb.pt
 ```
 
-The published data contains **243,864 training pairs** and **4,977 test pairs**. Weights and image data are downloaded from Hugging Face; the Git repository contains code and small synthetic schema examples.
-
-The EDP is used for source emotion prediction, the training emotion loss, and EDP-based evaluation. The base diffusion models are downloaded separately by `scripts/download_assets.py`.
-
 ## Inference
 
-To run on the published test split, download and extract it without resizing or re-encoding images:
+Download and prepare the published test split:
 
 ```bash
 python -c 'from huggingface_hub import snapshot_download; snapshot_download("Zxzgogogo/AffectDelta_AffectPair-249k", repo_type="dataset", revision="9237b02d1fe51589a41912e61aea2d10ba14d575", allow_patterns=["data/test/*", "annotations/test.csv"], local_dir="data/AffectPair")'
@@ -89,9 +75,9 @@ python scripts/prepare_test_data.py \
   --output-dir data/test
 ```
 
-The output directory must be empty. Use `data/test/emotions.csv` as `--emotions-csv` in both commands below. All test pairs are retained in their annotation order; `sample_index` is their zero-based row number. Extraction requires additional disk space for both images of every test pair.
+The output directory must be empty. Use `data/test/emotions.csv` as `--emotions-csv` in the inference and evaluation commands below.
 
-For custom inputs, prepare an input CSV following `examples/emotions.csv`. Image paths may be absolute or relative to the CSV directory. Required columns for inference are `sample_index`, `key`, `source_file`, `target_emotion`, `edit_text`, and the eight `target_<emotion>_probability` columns in fixed class order:
+For custom inputs, follow the synthetic example in `examples/emotions.csv`. Image paths may be absolute or relative to the CSV directory. Required columns for inference are `sample_index`, `key`, `source_file`, `target_emotion`, `edit_text`, and the eight `target_<emotion>_probability` columns in fixed class order:
 
 ```text
 amusement, anger, awe, contentment, disgust, excitement, fear, sadness
@@ -109,9 +95,9 @@ CUDA_VISIBLE_DEVICES=0 python infer.py \
   --seed-base 75863
 ```
 
-To evaluate custom checkpoints produced by `train.py`, pass `--unet-checkpoint` and `--emoenc-checkpoint` (or point `--checkpoint-dir` to a directory containing a single `*_unet.pt` / `*_emoenc.pt` pair). Outputs inside `outputs/inference/` include `images/<key>.png`, `manifest.jsonl`, `run.json`, and `complete.json`. Add `--resume` with unchanged arguments to continue an interrupted run, or `--validate-only` to verify inputs without loading GPU models.
+For custom checkpoints, pass the matching `--unet-checkpoint` and `--emoenc-checkpoint`, or use `--checkpoint-dir` with a single exported pair. Generated images are saved under `outputs/inference/images/`, with `manifest.jsonl` for evaluation.
 
-The bundled images are synthetic input-format examples, not model results. For the full test split, replace `examples/emotions.csv` with `data/test/emotions.csv` in both inference and evaluation commands. Lower `--batch-size` if GPU memory is insufficient; start a new output directory when changing run settings.
+Add `--resume` with unchanged arguments to continue an interrupted run, or `--validate-only` to check inputs before loading models. Lower `--batch-size` if GPU memory is insufficient; use a new output directory when changing run settings.
 
 ## Evaluation
 
@@ -132,7 +118,7 @@ CUDA_VISIBLE_DEVICES=0 python eval.py \
   --fail-fast
 ```
 
-`eval.py` writes `results.jsonl`, `per_image_metrics.csv`, and `summary.json`, reporting Top-1 accuracy, macro F1, balanced accuracy, base-2 JSD, Normalized Affective Progress (NAP), Delta Cosine (`delta_cos`), CLIP-I, LPIPS-Alex, SSIM, and PSNR (JSON `null` denotes positive infinity for identical images).
+`eval.py` saves per-image metrics and aggregate results to `results.jsonl`, `per_image_metrics.csv`, and `summary.json`.
 
 ## Training
 
@@ -142,9 +128,7 @@ Download the published training shards and annotation index:
 python -c 'from huggingface_hub import snapshot_download; snapshot_download("Zxzgogogo/AffectDelta_AffectPair-249k", repo_type="dataset", revision="9237b02d1fe51589a41912e61aea2d10ba14d575", allow_patterns=["data/train/*", "annotations/train.csv"], local_dir="data/AffectPair")'
 ```
 
-Pass the download root (`data/AffectPair`) to `--dataset-root`. Training reads `data/train/train-*.tar` directly and counts pairs using `annotations/train.csv`; no image extraction or completion markers are needed. Each pair contains `<key>.source.png`, `<key>.target.png`, and `<key>.json`, with `key` and `emotion` in the JSON. Training uses the source and target probability distributions and does not require edit text.
-
-The legacy `shards/shard-*.tar` layout with sibling `*.done.json` completion markers remains supported.
+Pass `data/AffectPair` to `--dataset-root`. Training reads `data/train/train-*.tar` directly with `annotations/train.csv`; no image extraction is needed.
 
 Example multi-GPU DDP training command (set the number of GPUs and per-GPU batch size for your hardware):
 
@@ -163,13 +147,13 @@ torchrun --standalone --nproc_per_node=2 train.py \
   --emotion-loss-weight 0.1
 ```
 
-Single-GPU training can also be launched directly with `python train.py ...`. Run `python train.py --help` for checkpointing, visualization, and graceful stop options.
+For single-GPU training, use `python train.py` with the same arguments. Run `python train.py --help` for additional options.
 
 ### Checkpoints and resuming
 
 Checkpoints are written to `outputs/training/affectdelta/checkpoints/`. Re-running the training command with the same run directory automatically resumes `latest.pt`; use a new `--run-name` for a separate experiment. Mid-epoch resume requires compatible batch size, gradient accumulation, worker count, shuffle buffer, random seed, and GPU world size. The loader rejects incompatible mid-epoch settings.
 
-Inference uses the separately exported `*_unet.pt` and `*_emoenc.pt` files. Select the matching pair explicitly if a checkpoint directory contains several training snapshots. The published step-100000 pair and EDP are sufficient for inference; the download does not include the optimizer-bearing `latest.pt` needed to resume the original training run.
+Inference uses the exported `*_unet.pt` and `*_emoenc.pt` pair. Published checkpoints support inference; resuming training requires a local `latest.pt` containing optimizer state.
 
 ## License
 
