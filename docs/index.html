@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="project.css?v=3">
-  <script src="project.js" defer></script>
+  <script src="project.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
     <section class="section content-width" id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
       <p class="section-intro">We compare AffectDelta with six image editing methods on the same source images and target emotions. The examples below show changes in scene appearance and semantic cues across Amusement, Fear, Awe, and Disgust.</p>
-      <figure class="comparison-figure"><a href="figures/qualitative-comparison.webp" target="_blank" rel="noopener" aria-label="Open the full-resolution comparison with six baselines"><img src="figures/qualitative-comparison.webp" width="2040" height="1165" loading="lazy" alt="Four rows compare Input, AffectDelta, EmoEditor, EmoEdit, AIF, IP2P, SDEdit, and LDAST for Amusement, Fear, Awe, and Disgust. AffectDelta has the lowest JSD in each displayed row."></a><figcaption><strong>Comparison with existing methods.</strong> Values below the outputs are base-2 Jensen–Shannon divergence (JSD) between the target distribution and the distribution predicted by an independent evaluator. Lower is better; the best value in each displayed row is bold. Click the image for the full-resolution comparison.</figcaption></figure>
+      <figure class="comparison-figure"><a href="figures/qualitative-comparison.webp?v=2" target="_blank" rel="noopener" aria-label="Open the full-resolution comparison with six baselines"><img src="figures/qualitative-comparison.webp?v=2" width="1870" height="1048" loading="lazy" alt="Four rows compare Input, AffectDelta, EmoEditor, EmoEdit, AIF, IP2P, SDEdit, and LDAST for Amusement, Fear, Awe, and Disgust. AffectDelta has the lowest JSD in each displayed row."></a><figcaption><strong>Comparison with existing methods.</strong> Values below the outputs are base-2 Jensen–Shannon divergence (JSD) between the target distribution and the distribution predicted by an independent evaluator. Lower is better; the best value in each displayed row is bold. Click the image for the full-resolution comparison.</figcaption></figure>
       <p class="result-description">The edits depend on the source scene: the amusement example changes the lighting and adds celebratory visual cues; the fear example darkens an elevator interior; the awe example changes the appearance of an ice castle; and the disgust example introduces mold-like texture to food. The comparison evaluates the complete target distribution, rather than only its dominant emotion.</p>
     </section>
 
@@ -61,17 +61,17 @@
       </div>
       <div class="image-comparison">
         <figure class="image-frame"><div class="image-label"><span>Source image</span><span class="label-secondary">Starting point</span></div>
-          <svg class="scene" role="img" aria-labelledby="source-title" viewBox="1238 175 725 725"><title id="source-title">Source image: a fishing trap in calm blue-green water.</title><image href="figures/graded-control.webp" width="3200" height="1062"></image></svg>
+          <svg class="scene" role="img" aria-labelledby="source-title" viewBox="1708 223 1000 1000"><title id="source-title">Source image: a fishing trap in calm blue-green water.</title><image href="figures/graded-control.webp?v=2" width="4410" height="1407"></image></svg>
         </figure>
         <figure class="image-frame"><div class="image-label"><span id="result-label">AffectDelta · Fear</span><span class="label-secondary" id="result-strength">Stronger target</span></div>
-          <svg class="scene" id="result-scene" role="img" aria-labelledby="result-title" viewBox="2831 597 363 363"><title id="result-title">Published Fear example at the strongest of three displayed target levels.</title><image href="figures/graded-control.webp" width="3200" height="1062"></image></svg>
+          <img class="scene" id="result-scene" src="figures/control/fear-3.webp" width="1254" height="1254" loading="lazy" alt="Published Fear example at the strongest of three displayed target levels.">
         </figure>
       </div>
       <div class="strength-control"><div><label for="strength">Target strength</label><p id="target-value">Fear probability in the target distribution: 0.461</p></div><div class="range-wrap"><input id="strength" type="range" min="0" max="2" step="1" value="2" aria-describedby="example-note" aria-valuetext="Stronger target, Fear probability 0.461"><div class="range-labels"><span>Lower</span><span>Middle</span><span>Higher</span></div></div></div>
       <p class="figure-note" id="example-note">These controls switch between precomputed examples from the paper. The displayed probability belongs to the target distribution.</p>
       <p id="selection-status" class="sr-only" role="status" aria-live="polite"></p>
       <noscript><p class="figure-note">Enable JavaScript to explore all target directions and strengths.</p></noscript>
-      <details class="all-examples"><summary>View all directions and target strengths</summary><figure><a href="figures/graded-control.webp" target="_blank" rel="noopener"><img src="figures/graded-control.webp" width="3200" height="1062" loading="lazy" alt="All twelve published AffectDelta outputs: three target strengths for each of Contentment, Awe, Disgust, and Fear."></a><figcaption>Multi-directional and graded control from one source image. Numbers below each output indicate that emotion's proportion in the target distribution.</figcaption></figure></details>
+      <details class="all-examples"><summary>View all directions and target strengths</summary><figure><a href="figures/graded-control.webp?v=2" target="_blank" rel="noopener"><img src="figures/graded-control.webp?v=2" width="4410" height="1407" loading="lazy" alt="All twelve published AffectDelta outputs: three target strengths for each of Contentment, Awe, Disgust, and Fear."></a><figcaption>Multi-directional and graded control from one source image. Numbers below each output indicate that emotion's proportion in the target distribution.</figcaption></figure></details>
     </section>
 
 
