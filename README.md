@@ -7,7 +7,7 @@
 
 Official PyTorch implementation of **AffectDelta**. Our paper formulates emotion-driven image editing as a transition between full distributions over eight emotions. A frozen Emotion Distribution Predictor estimates the source state, and the requested change guides a diffusion editor to modify emotion-relevant visual cues while preserving scene content. AffectPair-249K provides paired images and emotion distributions for training.
 
-![AffectDelta overview: distribution-based emotion editing and continuous emotion-strength control](docs/figures/affectdelta-overview.jpg)
+![AffectDelta overview: distribution-based emotion editing and continuous emotion-strength control](docs/figures/affectdelta-overview.png)
 
 *Figure 1 from [our paper](https://arxiv.org/pdf/2609.02616v1#page=1), by Xingzu Zhan, Lin Gu, and Ruogu Fang ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
 
