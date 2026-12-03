@@ -3,7 +3,7 @@
 **Xingzu Zhan, Lin Gu, Ruogu Fang**  
 **AAAI 2027** · [arXiv:2609.02616](https://arxiv.org/abs/2609.02616)
 
-[Paper](https://arxiv.org/abs/2609.02616) · [Dataset & checkpoints](https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k) · [MIT license](LICENSE)
+[Project](https://xingzuzhan.github.io/AffectDelta/) · [Paper](https://arxiv.org/abs/2609.02616) · [Dataset & checkpoints](https://huggingface.co/datasets/Zxzgogogo/AffectDelta_AffectPair-249k) · [MIT license](LICENSE)
 
 Official PyTorch implementation of **AffectDelta**. Our paper formulates emotion-driven image editing as a transition between full distributions over eight emotions. A frozen Emotion Distribution Predictor estimates the source state, and the requested change guides a diffusion editor to modify emotion-relevant visual cues while preserving scene content. AffectPair-249K provides paired images and emotion distributions for training.
 
